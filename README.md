@@ -41,21 +41,31 @@ out looking the same.
 ## Install
 
 ```
-dsh plugin add dsh-ppt-creative
+dsh plugin add github:kit686/dsh-ppt-creative
 ```
 
-or through `plugin_manager({ action: 'install_bundle', target: 'dsh-ppt-creative' })`.
-Installed this way the package is copied into the profile, so it is a snapshot: to keep editing
-the source and see the change on the next tool call, install the checkout by path instead —
+The host reads the repository, packs it, and installs the result. That works because this
+repository **is** the plugin body: it carries exactly the files that ship, and `npm pack` runs
+here without any development tooling (`prepack` is inlined for that reason — it used to call a
+script that does not ship).
+
+Pin a release if you want a fixed version rather than a moving branch:
+
+```
+dsh plugin add github:kit686/dsh-ppt-creative#v2.2.0
+```
+
+Or install from a local checkout — the form to use when you want to *edit* the plugin:
 
 ```
 dsh plugin add link:D:\path\to\dsh-ppt-creative
 ```
 
-With `link:` the checkout *is* the installed plugin — edits to `index.js`, `engine/` and
+With `link:` the checkout **is** the installed plugin: edits to `index.js`, `engine/` and
 `assets/` take effect on the next tool call; edits to `client.js` need a DSH restart (the web
-client reads `package.json`'s `dsh.client` manifest once, at startup). Either way the browser
-half is served from the installed copy, not from this repository.
+client reads `package.json`'s `dsh.client` manifest once, at startup). Installed from GitHub
+instead, the package is a snapshot copied into the profile — and either way the browser half is
+served from the installed copy, not from your working tree.
 
 Needs **Python 3.10+** with `python-pptx` and `Pillow`:
 
