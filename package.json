@@ -51,6 +51,6 @@
   ],
   "license": "MIT",
   "scripts": {
-    "prepack": "node scripts/pack-clean.mjs"
+    "prepack": "node -e \"const fs=require('fs'),p=require('path');let n=0;const walk=d=>{let e;try{e=fs.readdirSync(d,{withFileTypes:true})}catch(_){return}for(const x of e){if(!x.isDirectory())continue;const q=p.join(d,x.name);if(x.name==='__pycache__'){fs.rmSync(q,{recursive:true,force:true});n++}else walk(q)}};walk('engine');walk('assets');console.log('pack-clean: '+n+' __pycache__')\""
   }
 }
