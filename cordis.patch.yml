@@ -1,0 +1,9 @@
+# Bundle patch: this row loads ./index.js as the Host half. The plugin registers one agent
+# tool (`ppt_deck`) and one agent skill (`ppt-deck`, served from ./assets/ppt-deck.md through
+# the skills service). Since 2.1.0 it also has a browser half — `dsh.client` in package.json
+# loads ./client.js, which puts one row in the left sidebar and one page behind it. That page
+# exists because neither `ppt_deck` nor `ppt-deck` is a name a user can guess: it turns a
+# written commission into the sentence that actually reaches the skill.
+- insert:
+    - id: dsh-ppt-creative
+      name: dsh-ppt-creative

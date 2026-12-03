@@ -1,0 +1,56 @@
+{
+  "name": "dsh-ppt-creative",
+  "version": "2.2.3",
+  "type": "module",
+  "description": "Art-directed presentations for DeepSeek Harness, as one tool, one skill and one sidebar panel. The ppt_deck tool builds native editable PPTX from a deck spec of hand-placed layers, renders every page, and reports readings per page; the ppt-deck skill supplies the direction that keeps a page from collapsing into a template — what is forbidden, what must be decided, and what to do when a reading says it is not enough. The panel exists because neither of those names is guessable: it turns a written commission into the sentence that actually reaches the skill.",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "engine",
+    "assets",
+    "icon.svg",
+    "README.md",
+    "requirements.txt"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": ">=0.2.2-rc.1"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "presentation",
+    "pptx",
+    "skill",
+    "art-direction",
+    "typography",
+    "visual-impact"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "prepack": "node -e \"const fs=require('fs'),p=require('path');let n=0;const walk=d=>{let e;try{e=fs.readdirSync(d,{withFileTypes:true})}catch(_){return}for(const x of e){if(!x.isDirectory())continue;const q=p.join(d,x.name);if(x.name==='__pycache__'){fs.rmSync(q,{recursive:true,force:true});n++}else walk(q)}};walk('engine');walk('assets');console.log('pack-clean: '+n+' __pycache__')\""
+  }
+}

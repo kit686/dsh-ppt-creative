@@ -1,0 +1,27 @@
+# 缓存（prepack 前由 scripts/pack-clean.mjs 再清一次）
+__pycache__/
+*.pyc
+node_modules/
+
+# ── 渲染产物：随时可重生，不入库 ───────────────────────────────
+# 约定：门禁的产物落在 out/_gate_*，其余渲染一律在仓库外。
+/out/
+
+# 面板预览：node _panel-preview/build.mjs && node _panel-preview/shoot.mjs 重新生成。
+# 脚本留下（它们是要维护的工具），页面、截图和 Edge 的临时 profile 不入库。
+/_panel-preview/.edge-*/
+/_panel-preview/index-*.html
+/_panel-preview/dom-*.html
+/_panel-preview/panel-*.png
+
+# ── 以下是 2026-12-03 清场前的历史规则 ─────────────────────────
+# v2/（240 MB 开发期工具，含 133 MB 字体）已经不在工作区里，
+# 整套搬到了 D:\agent项目\旧\v2\。这些规则留着只为一个理由：
+# 谁把旧分支或旧备份 checkout 回来，别把那 240 MB 再提交一次。
+v2/decks/*-out/
+v2/decks/*compare*/
+v2/decks/out/
+v2/decks/*.resolved.json
+v2/fonts/_downloads/
+v2/fonts/index.json
+v2/decks/img/found/
